@@ -251,6 +251,8 @@ dd { margin: 0; }
   article:nth-child(3n + 2) { --wait: .14s; }
   article:nth-child(3n) { --wait: .28s; }
   main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* A couch alone in the last row sits in the middle */
+  article:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
 
 /* In front of everything, but never blocks taps or clicks */

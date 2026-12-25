@@ -103,6 +103,28 @@ export const COUCHES = [
     dimensions: "184 W × 84 D × 81 H cm",
     colors: [{ name: "Yellow", hex: "#c98a1b", photos: photos("neo", 1, 2, 3, 4, 5, 6) }],
   },
-  // Still to add: Royaloak Muar leatherette sofa, taupe
-  // https://www.royaloakindia.com/royaloak-muar-malaysian-leatherette-sofa-three-seater-taupe.html
+  {
+    // https://www.royaloakindia.com/royaloak-muar-malaysian-leatherette-sofa-three-seater-taupe.html
+    number: 6,
+    name: "Muar leatherette sofa",
+    type: "Leatherette, solid wood trim and wooden legs",
+    seats: "3 seater",
+    dimensions: "198 W × 97 D × 97 H cm",
+    colors: [{ name: "Taupe", hex: "#b5a88b", photos: photos("muar-taupe", 1, 2, 3, 4, 5, 6, 7) }],
+  },
+  {
+    // https://www.urbanladder.com/product/korai-plus-three-seater-sofa-finish-teak-fabric-macadamia-brown-hopsack-weave-8504775
+    // https://www.urbanladder.com/product/korai-three-seater-sofa-finish-teak-fabric-lagoon-green-futon-8340177
+    number: 7,
+    name: "Korai wooden sofa",
+    type: "Solid wood, fabric cushions",
+    seats: "3 seater",
+    // Height is from the store's size drawing; its spec table (62.5) leaves out the back cushions.
+    dimensions: "162 W × 72 D × 75 H cm",
+    finish: "Teak",
+    colors: [
+      { name: "Macadamia Brown", hex: "#cdc3af", photos: photos("korai-macadamia-brown", 1, 2, 3, 5, 6, 4, 7) },
+      { name: "Lagoon Green", hex: "#40977f", photos: photos("korai-lagoon-green", 1, 2, 3, 5, 6, 4, 7) },
+    ],
+  },
 ];
