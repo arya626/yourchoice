@@ -17,6 +17,7 @@
 
 export const PAGE = {
   title: "Pick your couch",
+  gift: "A gift for Pooja and Pratheek", // text on the opening gift; delete this line to skip the gift
   style: "marigold", // decorations: "bright", "blush" or "marigold"
   intro: "One of these is going to be yours. Take a look, then message me the number and color of your favourite.",
 };

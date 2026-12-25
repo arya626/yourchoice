@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import { calm } from "./motion.js";
+
 // Soft color blend with large mandala flowers, fixed behind the page.
 // Colors come from the style in style.css.
 
@@ -41,8 +44,27 @@ function Mandala({ className }) {
 }
 
 export default function Backdrop() {
+  const ref = useRef(null);
+
+  // The mandalas turn slowly as the page is scrolled.
+  useEffect(() => {
+    if (calm()) return;
+    const mandalas = [...ref.current.children];
+    let frame = 0;
+    function turn() {
+      frame = 0;
+      mandalas.forEach((m, i) => { m.style.transform = `rotate(${scrollY * (i % 2 ? -0.04 : 0.04)}deg)`; });
+    }
+    const onScroll = () => { frame ||= requestAnimationFrame(turn); };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <div className="backdrop" aria-hidden="true">
+    <div className="backdrop" aria-hidden="true" ref={ref}>
       <Mandala className="mandala-right" />
       <Mandala className="mandala-left" />
       <Mandala className="mandala-low" />

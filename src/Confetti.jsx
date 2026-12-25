@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 const POUR_SECONDS = 4; // how long new pieces keep coming after the page opens
 const FALL_SPEED = [170, 300]; // pixels per second, slowest and fastest
 const piecesPerSecond = (width) => Math.max(20, width / 24);
+const BURST = 90; // extra pieces that fly out of the gift
 const PUFF = 520; // how hard scrolling lifts the pile
 const GRAVITY = 350; // lower floats longer
 const AIR = [4.5, 7.5]; // air resistance; higher drifts down more slowly
@@ -16,7 +17,7 @@ const random = (min, max) => min + Math.random() * (max - min);
 // Falls once when the page opens and stays piled up at the bottom of the
 // screen. Scrolling puffs the pile up, and it flutters back down like paper.
 // Skipped for people who turn off animations.
-export default function Confetti({ colors }) {
+export default function Confetti({ colors, burst }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -35,9 +36,12 @@ export default function Confetti({ colors }) {
     let landed = [];
     let stacks = new Map(); // column number -> how many pieces are in it
 
-    function newPiece() {
+    function newPiece(spot) {
       return {
-        x: random(0, width), y: -20,
+        x: spot ? spot.x : random(0, width), y: spot ? spot.y : -20,
+        // Pieces from the gift shoot up and out, then slow to their normal fall.
+        pushX: spot ? random(-1, 1) * Math.min(1100, width * 1.3) : 0,
+        pushY: spot ? random(-1700, -500) : 0,
         fall: random(...FALL_SPEED),
         size: random(8, 13),
         sway: random(10, 35), phase: random(0, 6.3),
@@ -101,7 +105,10 @@ export default function Confetti({ colors }) {
       }
 
       falling = falling.filter((p) => {
-        p.y += p.fall * dt;
+        p.x = Math.max(4, Math.min(width - 4, p.x + p.pushX * dt));
+        p.y += (p.fall + p.pushY) * dt;
+        p.pushX *= Math.exp(-2.4 * dt);
+        p.pushY *= Math.exp(-2.4 * dt);
         p.angle += p.spin * dt;
         p.tumble += 5 * dt;
         const x = swayed(p);
@@ -170,6 +177,7 @@ export default function Confetti({ colors }) {
     }
 
     resize();
+    if (burst) falling = Array.from({ length: BURST }, () => newPiece(burst));
     start();
     addEventListener("resize", resize);
     addEventListener("scroll", onScroll, { passive: true });
@@ -179,7 +187,7 @@ export default function Confetti({ colors }) {
       removeEventListener("resize", resize);
       removeEventListener("scroll", onScroll);
     };
-  }, [colors]);
+  }, [colors, burst]);
 
   return <canvas ref={ref} className="confetti" aria-hidden="true" />;
 }
