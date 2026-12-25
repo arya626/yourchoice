@@ -19,19 +19,42 @@ body {
 header, main { max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); }
 
 /* Party decorations: pick a style with PAGE.style in couches.js */
-.top {
+.page {
   --c1: #ffc62b; --c2: #ee3d52; --c3: #2d7ff0; --c4: #1fa971; --c5: #ff7eb0;
   --string: #3d4350; --glow: #dff0ff;
-  position: relative; background: linear-gradient(var(--glow), var(--paper));
+  --orb1: #ffe08a; --orb2: #ffc4d9; --orb3: #b9dcff; --motif: #6d9fd8;
 }
-.top[data-style="blush"] {
+.page[data-style="blush"] {
   --c1: #f3c3c1; --c2: #c9a04a; --c3: #fffaf0; --c4: #d98f96; --c5: #ecd7a8;
   --string: #c9a04a; --glow: #fbe6e4;
+  --orb1: #f7cfcc; --orb2: #f0dcae; --orb3: #f3c6cd; --motif: #c9a04a;
 }
-.top[data-style="marigold"] {
+.page[data-style="marigold"] {
   --orange: #f5921f; --orange-deep: #dc6a10; --yellow: #fbc638; --yellow-deep: #e59f12;
   --leaf: #3f7d3a; --glow: #fff0d2;
+  --orb1: #ffd470; --orb2: #ffb27a; --orb3: #ffb3bd; --motif: #d98a1f;
 }
+.top { position: relative; background: linear-gradient(var(--glow), transparent 70%); }
+
+/* Behind the page, so the glass cards have something to blur */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 0% 45%, var(--orb1), transparent),
+    radial-gradient(55% 60% at 100% 30%, var(--orb2), transparent),
+    radial-gradient(60% 50% at 45% 100%, var(--orb3), transparent),
+    radial-gradient(40% 40% at 100% 100%, var(--orb1), transparent),
+    var(--glow);
+}
+.mandala {
+  position: absolute; width: var(--size); height: var(--size);
+  stroke: var(--motif); stroke-width: .9; stroke-opacity: .5; fill-opacity: .5;
+}
+.mandala .dots { fill: var(--motif); fill-opacity: .55; stroke: none; }
+.mandala-right { --size: clamp(380px, 52vw, 860px); right: calc(var(--size) * -.34); top: 24%; }
+.mandala-left { --size: clamp(320px, 40vw, 660px); left: calc(var(--size) * -.4); top: 38%; }
+.mandala-low { --size: clamp(260px, 30vw, 500px); left: 30%; bottom: calc(var(--size) * -.42); }
+
 .garlands {
   --swag: clamp(220px, 26vw, 380px);
   overflow: hidden; pointer-events: none;
@@ -73,7 +96,12 @@ article {
   --tint: color-mix(in oklab, var(--sofa) 24%, white);
   display: flex; flex-direction: column;
   padding: 10px; border-radius: 28px;
-  background: var(--tint); transition: background .3s;
+  background: color-mix(in srgb, var(--tint) 52%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / .75);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 32px rgb(90 55 10 / .13);
+  transition: background .3s;
   position: relative;
 }
 .number {
@@ -83,6 +111,10 @@ article {
   font: 700 2rem/1 var(--display);
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-transparency: reduce) {
+  article { background: var(--tint); }
+}
 
 /* Photos */
 .gallery { position: relative; }

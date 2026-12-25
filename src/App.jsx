@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import Backdrop from "./Backdrop.jsx";
 import { COUCHES, PAGE } from "./couches.js";
 import CouchCard from "./CouchCard.jsx";
 import Confetti from "./Confetti.jsx";
@@ -10,9 +11,10 @@ export default function App() {
   useEffect(() => { document.title = PAGE.title; }, []);
 
   return (
-    <>
+    <div className="page" data-style={PAGE.style}>
+      <Backdrop />
       <Confetti colors={confetti} />
-      <div className="top" data-style={PAGE.style}>
+      <div className="top">
         <Decorations />
         <header>
           <h1>{PAGE.title}</h1>
@@ -22,6 +24,6 @@ export default function App() {
       <main>
         {COUCHES.map((couch) => <CouchCard key={couch.number} couch={couch} />)}
       </main>
-    </>
+    </div>
   );
 }
