@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #17191c;
+  --muted: #555b63;
+  --paper: #fff;
+  --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --body: "Onest Variable", system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+header, main { max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); }
+
+header {
+  display: grid; gap: 16px 48px; align-items: end;
+  padding-top: clamp(40px, 8vw, 104px);
+  padding-bottom: clamp(28px, 5vw, 64px);
+}
+h1 {
+  margin: 0; font: 700 clamp(3rem, 10vw, 7.5rem)/.92 var(--display);
+  letter-spacing: -.035em; text-wrap: balance;
+}
+header p { margin: 0; max-width: 34ch; color: var(--muted); font-size: 1.125rem; text-wrap: pretty; }
+
+main { display: grid; gap: clamp(16px, 2vw, 28px); }
+
+article {
+  --tint: color-mix(in oklab, var(--sofa) 24%, white);
+  display: flex; flex-direction: column;
+  padding: 10px; border-radius: 28px;
+  background: var(--tint); transition: background .3s;
+  position: relative;
+}
+.number {
+  position: absolute; z-index: 1; top: 20px; left: 20px; margin: 0;
+  display: grid; place-items: center; min-width: 60px; height: 60px; padding: 0 12px;
+  border-radius: 99px; background: var(--ink); color: var(--paper);
+  font: 700 2rem/1 var(--display);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Photos */
+.gallery { position: relative; }
+.photos {
+  display: flex; overflow-x: auto; aspect-ratio: 1;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: 20px; background: var(--paper);
+}
+.photos::-webkit-scrollbar { display: none; }
+.photos > * { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; }
+.photos img { object-fit: contain; }
+.controls {
+  position: absolute; inset: auto 10px 10px; pointer-events: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.controls span {
+  margin-right: auto; padding: 5px 12px; border-radius: 99px;
+  background: rgb(255 255 255 / .92); font-size: .875rem; font-variant-numeric: tabular-nums;
+}
+.controls button {
+  pointer-events: auto; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer; border-radius: 50%;
+  background: var(--paper); color: var(--ink); box-shadow: 0 1px 6px rgb(0 0 0 / .16);
+}
+.controls button[aria-disabled="true"] { cursor: default; }
+.controls button[aria-disabled="true"] svg { opacity: .3; }
+
+/* Details */
+.info { display: flex; flex-direction: column; flex: 1; padding: 20px 12px 12px; }
+h2 { margin: 0 0 18px; font: 650 1.75rem/1.1 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+dl { margin: 0; display: grid; grid-template-columns: 5rem 1fr; gap: 8px 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+
+/* Color picker */
+.colors { display: flex; flex-wrap: wrap; margin: 0 0 14px -4px; padding: 0; border: 0; min-width: 0; }
+.colors legend { padding: 0 0 4px 4px; color: var(--muted); }
+.colors strong { color: var(--ink); font-weight: 600; }
+.colors label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.colors i {
+  width: 30px; height: 30px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); outline: 2px solid transparent; outline-offset: 3px;
+}
+.colors input:checked + i { outline-color: var(--ink); }
+.colors input:focus-visible + i { outline: 3px solid #1f6feb; }
+
+.notes { margin: 16px 0 0; font-weight: 550; }
+.link { margin-top: 16px; color: inherit; align-self: flex-start; text-underline-offset: 3px; }
+
+@media (hover: hover) {
+  .controls button:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--paper); }
+}
+:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  header { grid-template-columns: 1fr auto; }
+  main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
