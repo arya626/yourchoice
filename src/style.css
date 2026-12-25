@@ -18,12 +18,50 @@ body {
 }
 header, main { max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); }
 
+/* Party decorations: pick a style with PAGE.style in couches.js */
+.top {
+  --c1: #ffc62b; --c2: #ee3d52; --c3: #2d7ff0; --c4: #1fa971; --c5: #ff7eb0;
+  --string: #3d4350; --glow: #dff0ff;
+  position: relative; background: linear-gradient(var(--glow), var(--paper));
+}
+.top[data-style="blush"] {
+  --c1: #f3c3c1; --c2: #c9a04a; --c3: #fffaf0; --c4: #d98f96; --c5: #ecd7a8;
+  --string: #c9a04a; --glow: #fbe6e4;
+}
+.top[data-style="marigold"] {
+  --orange: #f5921f; --orange-deep: #dc6a10; --yellow: #fbc638; --yellow-deep: #e59f12;
+  --leaf: #3f7d3a; --glow: #fff0d2;
+}
+.garlands {
+  --swag: clamp(220px, 26vw, 380px);
+  overflow: hidden; pointer-events: none;
+}
+.shapes { position: absolute; }
+.swags { display: flex; justify-content: center; }
+.swags svg { flex: none; width: var(--swag); overflow: visible; }
+.strands, .balloons { position: absolute; top: 0; overflow: visible; }
+.strands-right, .balloons {
+  width: clamp(84px, 14vw, 150px);
+  right: max(var(--gutter), (100vw - 1400px) / 2 + var(--gutter));
+}
+.balloons { top: calc(var(--swag) * .27); }
+.strands-left { display: none; width: 37px; left: 6px; }
+.flag { stroke: rgb(60 40 30 / .18); transform-box: fill-box; transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) {
+  .strand { animation: hang 4.5s ease-in-out infinite alternate; }
+  .flag { animation: sway 3.6s ease-in-out infinite alternate; }
+  .balloon { animation: float 5s ease-in-out infinite alternate; }
+}
+@keyframes hang { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes float { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+
 header {
-  display: grid; gap: 16px 48px; align-items: end;
-  padding-top: clamp(40px, 8vw, 104px);
-  padding-bottom: clamp(28px, 5vw, 64px);
+  display: grid; gap: 12px;
+  padding-top: 26px; padding-bottom: clamp(28px, 4vw, 56px);
 }
 h1 {
+  padding-right: 92px;
   margin: 0; font: 700 clamp(3rem, 10vw, 7.5rem)/.92 var(--display);
   letter-spacing: -.035em; text-wrap: balance;
 }
@@ -101,9 +139,13 @@ dd { margin: 0; }
 :focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
 
 @media (min-width: 700px) {
+  header p { max-width: 46ch; }
   main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
-  header { grid-template-columns: 1fr auto; }
+  .strands-left { display: block; }
   main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* In front of everything, but never blocks taps or clicks */
+.confetti { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }

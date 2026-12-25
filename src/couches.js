@@ -17,6 +17,7 @@
 
 export const PAGE = {
   title: "Pick your couch",
+  style: "marigold", // decorations: "bright", "blush" or "marigold"
   intro: "One of these is going to be yours. Take a look, then message me the number and color of your favourite.",
 };
 
